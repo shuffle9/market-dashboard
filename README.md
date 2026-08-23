@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 마켓 대시보드
 
-## Getting Started
+환율, 국내외 증시, ETF, AI 관련주를 한 화면에서 실시간으로 확인하는 대시보드입니다.
 
-First, run the development server:
+## 표시 항목
+
+- 환율: USD/KRW, JPY/KRW
+- 국내 증시: KOSPI, KOSDAQ 지수 및 시가총액 상위 10종목
+- 국내 ETF: KODEX 200(069500), 히어로즈 K-반도체(395270), KODEX 미국AI전력핵심인프라(487230)
+- 미국 증시: Dow Jones, S&P 500, NASDAQ 지수 및 시가총액 상위 10종목
+- AI 관련 기업 (미국 시총 상위 10종목 제외)
+
+시세는 [Yahoo Finance](https://finance.yahoo.com)에서 가져오며, 클라이언트가 30초마다 자동 갱신합니다.
+
+## 개발
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 종목 구성 변경
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+시가총액 상위 종목 등은 시간에 따라 바뀌므로 [`src/lib/tickers.ts`](src/lib/tickers.ts)에서 목록을 직접 수정하세요.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 배포
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel에 배포하도록 구성되어 있습니다. GitHub 저장소를 Vercel 프로젝트로 연결하면 자동으로 빌드/배포됩니다.
