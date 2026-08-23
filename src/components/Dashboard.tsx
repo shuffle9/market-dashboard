@@ -87,7 +87,7 @@ export default function Dashboard() {
       )}
 
       <Section title="환율">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
           {FX.map((t) => (
             <QuoteCard
               key={t.symbol}
@@ -101,7 +101,7 @@ export default function Dashboard() {
       </Section>
 
       <Section title="국내 증시" subtitle="지수 및 시가총액 상위 10종목">
-        <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="mb-4 grid grid-cols-2 gap-3 sm:gap-4">
           {KR_INDEXES.map((t) => (
             <QuoteCard key={t.symbol} label={t.label} quote={quotes[t.symbol]} />
           ))}
@@ -114,7 +114,7 @@ export default function Dashboard() {
       </Section>
 
       <Section title="미국 증시" subtitle="지수 및 시가총액 상위 10종목">
-        <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
           {US_INDEXES.map((t) => (
             <QuoteCard key={t.symbol} label={t.label} quote={quotes[t.symbol]} />
           ))}

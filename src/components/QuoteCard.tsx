@@ -18,12 +18,16 @@ export default function QuoteCard({
   const change = quote?.change != null ? quote.change * multiplier : null;
 
   return (
-    <div className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
-      <div className="text-sm text-text-muted">{label}</div>
-      <div className="mt-1.5 font-serif text-2xl font-semibold tabular-nums">
+    <div className="rounded-2xl border border-border bg-surface p-3 shadow-sm sm:p-5">
+      <div className="truncate text-xs text-text-muted sm:text-sm">{label}</div>
+      <div className="mt-1.5 truncate font-serif text-lg font-semibold tabular-nums sm:text-2xl">
         {formatPrice(price, quote?.currency ?? null, decimals)}
       </div>
-      <div className={`mt-1 flex items-center gap-1.5 text-sm font-medium tabular-nums ${trendClass(changePercent)}`}>
+      <div
+        className={`mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs font-medium tabular-nums sm:text-sm ${trendClass(
+          changePercent
+        )}`}
+      >
         <span>{arrow}</span>
         <span>{formatChange(change, quote?.currency ?? null, decimals)}</span>
         <span>({formatChangePercent(changePercent)})</span>
