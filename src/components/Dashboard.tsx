@@ -8,7 +8,7 @@ import {
   KR_INDEXES,
   KR_TOP10,
   US_INDEXES,
-  US_TOP10,
+  US_TOP20,
 } from "@/lib/tickers";
 import { Quote } from "@/lib/yahoo";
 import { formatTime } from "@/lib/format";
@@ -113,16 +113,16 @@ export default function Dashboard() {
         <QuoteTable tickers={KR_ETF} quotes={quotes} />
       </Section>
 
-      <Section title="미국 증시" subtitle="지수 및 시가총액 상위 10종목">
+      <Section title="미국 증시" subtitle="지수 및 시가총액 상위 20종목">
         <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
           {US_INDEXES.map((t) => (
             <QuoteCard key={t.symbol} label={t.label} quote={quotes[t.symbol]} />
           ))}
         </div>
-        <QuoteTable tickers={US_TOP10} quotes={quotes} />
+        <QuoteTable tickers={US_TOP20} quotes={quotes} />
       </Section>
 
-      <Section title="AI 관련 기업" subtitle="미국 시총 상위 10종목 제외">
+      <Section title="AI 관련 기업" subtitle="20종목 · 미국 시총 상위 20종목과 중복 제외 (Anthropic 예외)">
         <QuoteTable tickers={AI_STOCKS} quotes={quotes} />
       </Section>
 

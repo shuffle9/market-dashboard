@@ -42,30 +42,54 @@ export const US_INDEXES: TickerDef[] = [
   { symbol: "^IXIC", label: "NASDAQ" },
 ];
 
-// US market cap top 10.
-export const US_TOP10: TickerDef[] = [
-  { symbol: "NVDA", label: "Nvidia" },
+// US-based companies ranked by market cap (snapshot taken 2026-12-26, Yahoo
+// Finance). TSM is excluded because it is Taiwan-based (listed under AI_STOCKS).
+export const US_TOP20: TickerDef[] = [
   { symbol: "AAPL", label: "Apple" },
-  { symbol: "MSFT", label: "Microsoft" },
   { symbol: "GOOGL", label: "Alphabet" },
+  { symbol: "MSFT", label: "Microsoft" },
+  { symbol: "NVDA", label: "Nvidia" },
   { symbol: "AMZN", label: "Amazon" },
-  { symbol: "META", label: "Meta Platforms" },
+  { symbol: "SPCX", label: "SpaceX" },
+  { symbol: "ANT", label: "Anthropic" },
   { symbol: "AVGO", label: "Broadcom" },
+  { symbol: "META", label: "Meta Platforms" },
   { symbol: "TSLA", label: "Tesla" },
   { symbol: "BRK-B", label: "Berkshire Hathaway" },
+  { symbol: "LLY", label: "Eli Lilly" },
+  { symbol: "WMT", label: "Walmart" },
+  { symbol: "MU", label: "Micron" },
+  { symbol: "V", label: "Visa" },
   { symbol: "JPM", label: "JPMorgan Chase" },
+  { symbol: "AMD", label: "AMD" },
+  { symbol: "XOM", label: "ExxonMobil" },
+  { symbol: "JNJ", label: "Johnson & Johnson" },
+  { symbol: "MA", label: "Mastercard" },
 ];
 
-// Notable AI-related companies not already covered in US_TOP10.
+// 20 AI-related companies not already covered in US_TOP20. Anthropic is
+// included here on purpose even though it also ranks in US_TOP20.
 export const AI_STOCKS: TickerDef[] = [
+  { symbol: "ANT", label: "Anthropic" },
   { symbol: "PLTR", label: "Palantir" },
-  { symbol: "AMD", label: "AMD" },
+  { symbol: "TSM", label: "TSMC" },
   { symbol: "ORCL", label: "Oracle" },
-  { symbol: "MU", label: "Micron" },
+  { symbol: "ASML", label: "ASML" },
   { symbol: "ARM", label: "Arm Holdings" },
+  { symbol: "INTC", label: "Intel" },
+  { symbol: "QCOM", label: "Qualcomm" },
+  { symbol: "ANET", label: "Arista Networks" },
+  { symbol: "DELL", label: "Dell Technologies" },
+  { symbol: "IBM", label: "IBM" },
+  { symbol: "CRM", label: "Salesforce" },
+  { symbol: "SNOW", label: "Snowflake" },
+  { symbol: "NOW", label: "ServiceNow" },
+  { symbol: "ADBE", label: "Adobe" },
+  { symbol: "SNPS", label: "Synopsys" },
+  { symbol: "VRT", label: "Vertiv" },
   { symbol: "SMCI", label: "Super Micro Computer" },
   { symbol: "CRWV", label: "CoreWeave" },
-  { symbol: "TSM", label: "TSMC" },
+  { symbol: "NBIS", label: "Nebius" },
 ];
 
 export const ALL_GROUPS = {
@@ -74,7 +98,7 @@ export const ALL_GROUPS = {
   krTop10: KR_TOP10,
   krEtf: KR_ETF,
   usIndexes: US_INDEXES,
-  usTop10: US_TOP10,
+  usTop20: US_TOP20,
   aiStocks: AI_STOCKS,
 } as const;
 

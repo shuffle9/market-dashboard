@@ -7,8 +7,8 @@
 - 환율: USD/KRW, JPY/KRW
 - 국내 증시: KOSPI, KOSDAQ 지수 및 시가총액 상위 10종목
 - 국내 ETF: KODEX 200(069500), 히어로즈 K-반도체(395270), KODEX 미국AI전력핵심인프라(487230)
-- 미국 증시: Dow Jones, S&P 500, NASDAQ 지수 및 시가총액 상위 10종목
-- AI 관련 기업 (미국 시총 상위 10종목 제외)
+- 미국 증시: Dow Jones, S&P 500, NASDAQ 지수 및 시가총액 상위 20종목
+- AI 관련 기업 20종목 (미국 시총 상위 20종목과 중복 제외, Anthropic은 예외로 포함)
 
 시세는 [Yahoo Finance](https://finance.yahoo.com)에서 가져오며, 클라이언트가 30초마다 자동 갱신합니다.
 
